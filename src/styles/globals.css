@@ -2,41 +2,34 @@
   --background: #ffffff;
   --foreground: #171717;
 }
-
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  :root { --background: #0a0a0a; --foreground: #ededed; }
 }
-
-html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; padding: 0;
 }
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
+.chat-container { width:100%; max-width:800px; margin:0 auto; padding:12px; box-sizing:border-box; display:flex; flex-direction:column; height:100vh; }
+h1 { font-size:1.5rem; margin:0; }
+.subtitle { margin-top:4px; color:#666; }
+.chat-box { flex-grow:1; border:1px solid #ddd; border-radius:8px; padding:12px; overflow-y:auto; margin-top:16px; }
+.message-row { display:flex; margin-bottom:12px; }
+.message { max-width:90%; padding:10px 14px; border-radius:18px; white-space:pre-wrap; overflow-wrap:break-word; font-size:16px; line-height:1.4; }
+.user { justify-content:flex-end; }
+.user-msg { background:#DCF8C6; border:1px solid #cfe9ba; color:#333; }
+.assistant { justify-content:flex-start; }
+.assistant-msg { background:#F1F1F1; border:1px solid #eee; color:#333; }
+.chat-form { display:flex; gap:8px; margin-top:12px; }
+.chat-form input { flex:1; padding:12px; border-radius:12px; border:1px solid #ccc; outline:none; box-shadow:inset 0 1px 2px rgba(0,0,0,0.04); font-size:16px; }
+.chat-form button { padding:12px 18px; border-radius:12px; border:none; background:#1a73e8; color:#fff; cursor:pointer; font-size:16px; font-weight:500; transition:background-color .2s; }
+.chat-form button:hover { background:#0b57d0; }
+.chat-form button:disabled { background:#8ab4f8; cursor:not-allowed; }
+@media (min-width:768px){ .message { max-width:80%; } }
 @media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+  .chat-box { background: #1a1a1a; border-color: #333; }
+  .user-msg { background: #075E54; color: #fff; border-color: #054a41; }
+  .assistant-msg { background: #333; color: #ededed; border-color: #444; }
+  .chat-form input { background: #2a2a2a; border-color: #444; color: #fff; }
 }
